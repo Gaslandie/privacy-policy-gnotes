@@ -1,186 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Politique de Confidentialité - G-Notes</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-        .container {
-            background-color: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 10px;
-        }
-        h2 {
-            color: #34495e;
-            margin-top: 30px;
-        }
-        h3 {
-            color: #7f8c8d;
-        }
-        .updated {
-            background-color: #ecf0f1;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
-        .highlight {
-            background-color: #e8f4fd;
-            padding: 15px;
-            border-left: 4px solid #3498db;
-            margin: 20px 0;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 5px;
-        }
-        .contact-info {
-            background-color: #f8f9fa;
-            padding: 20px;
-            border-radius: 5px;
-            margin-top: 30px;
-        }
-        a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité — G-Notes</title>
+  <style>
+    body { max-width: 820px; margin: 40px auto; padding: 0 20px; font: 16px/1.6 system-ui, sans-serif; color: #241f18; }
+    h1, h2 { line-height: 1.25; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Politique de Confidentialité - G-Notes</h1>
-        
-        <div class="updated">
-            <strong>Dernière mise à jour :</strong> 8 août 2025
-        </div>
+  <h1>Politique de confidentialité de G-Notes</h1>
+  <p><strong>Dernière mise à jour : 7 août 2026</strong></p>
 
-        <h2>Introduction</h2>
-        <p>Cette politique de confidentialité décrit comment G-Notes ("nous", "notre" ou "l'application") collecte, utilise et protège vos informations lorsque vous utilisez notre service de prise de notes.</p>
-        
-        <p>G-Notes est développée par <strong>Gassama Mohamed</strong>, développeur web et mobile indépendant.</p>
+  <p>
+    G-Notes est une application Android de prise de notes éditée par Gassama Mohamed
+    (« G-Notes », « nous »). Cette page décrit les données utilisées par la version Android
+    portant l'identifiant <code>com.gaslandie.gnotes</code>.
+  </p>
 
-        <h2>Informations que nous collectons</h2>
+  <h2>1. Données créées dans l'application</h2>
+  <p>
+    Les notes, dossiers, tâches, projets, dessins au stylet, paramètres, rappels et fichiers
+    audio sont enregistrés localement sur l'appareil. G-Notes ne les envoie pas vers un serveur
+    exploité par le développeur. Ils quittent l'appareil uniquement lorsque l'utilisateur lance
+    un partage, un export ou autorise une sauvegarde Google Drive.
+  </p>
+  <p>
+    Les exports locaux et les sauvegardes Drive contiennent les données de l'utilisateur au
+    format JSON ; les audios éligibles peuvent accompagner une sauvegarde Drive. Ces copies ne
+    sont pas chiffrées par G-Notes. L'utilisateur doit donc protéger les fichiers qu'il exporte
+    et l'accès à son compte Google.
+  </p>
 
-        <h3>Informations personnelles</h3>
-        <ul>
-            <li><strong>Adresse e-mail</strong> : Pour la création et la gestion de votre compte</li>
-            <li><strong>Nom d'utilisateur</strong> : Pour personnaliser votre expérience</li>
-            <li><strong>Photo de profil</strong> : Si vous choisissez d'en ajouter une (stockée sur Firebase Storage)</li>
-            <li><strong>Informations de connexion Google</strong> : Si vous choisissez de vous connecter via Google</li>
-        </ul>
+  <h2>2. Compte et authentification</h2>
+  <p>
+    Firebase Authentication traite l'adresse e-mail, le nom affiché, l'URL de photo de profil,
+    les fournisseurs de connexion et un identifiant utilisateur Firebase. G-Notes utilise ces
+    informations pour créer la session, isoler les données des différents comptes sur un même
+    appareil et afficher le profil. Les mots de passe sont remis directement à Firebase pour
+    l'authentification ; G-Notes ne les conserve pas.
+  </p>
 
-        <h3>Données de l'application</h3>
-        <ul>
-            <li><strong>Contenu des notes</strong> : Texte, titres et autres contenus que vous créez</li>
-            <li><strong>Catégories de notes</strong> : Organisation de vos notes par catégories</li>
-            <li><strong>Métadonnées</strong> : Dates de création/modification, paramètres de synchronisation</li>
-            <li><strong>Préférences utilisateur</strong> : Paramètres de l'application (thème, langue)</li>
-        </ul>
+  <h2>3. Sauvegarde Google Drive facultative</h2>
+  <p>
+    Si l'utilisateur l'autorise, G-Notes demande la portée Google Drive
+    <code>drive.appdata</code>. Les sauvegardes sont alors placées dans le dossier privé de
+    l'application dans le compte Google sélectionné. Elles ne sont pas publiées dans le Drive
+    visible ni accessibles aux autres utilisateurs de G-Notes. La sauvegarde peut être manuelle
+    ou périodique selon le choix de l'utilisateur.
+  </p>
 
-        <h3>Données techniques</h3>
-        <ul>
-            <li><strong>Informations de l'appareil</strong> : Type d'appareil, système d'exploitation (Android/iOS), version de l'application</li>
-            <li><strong>Identifiants techniques</strong> : Pour la synchronisation sécurisée entre appareils</li>
-            <li><strong>Données de cache local</strong> : Stockage temporaire sur votre appareil pour un accès hors ligne</li>
-        </ul>
+  <h2>4. Diagnostics techniques</h2>
+  <p>
+    Firebase Crashlytics et Firebase Performance Monitoring sont activés pour détecter les
+    pannes et mesurer les performances. Selon le service, Google peut traiter notamment des
+    traces de panne, l'état et la version de l'application, le modèle et l'état de l'appareil,
+    le système d'exploitation, des mesures processeur/mémoire/réseau, l'adresse IP, des
+    identifiants d'installation et l'identifiant Firebase du compte connecté.
+  </p>
+  <p>
+    Le code de G-Notes n'ajoute volontairement ni le texte des notes, ni les enregistrements
+    audio, ni les jetons d'authentification aux rapports de diagnostic. Les données techniques
+    sont traitées selon les conditions et durées de conservation de Firebase.
+  </p>
 
-        <div class="highlight">
-            <strong>Important :</strong> Nous ne collectons PAS de données de géolocalisation, contacts de votre appareil, ou autres informations sensibles non liées au fonctionnement de l'application.
-        </div>
+  <h2>5. Scan de documents et reconnaissance de texte</h2>
+  <p>
+    Le scan et la reconnaissance optique de caractères utilisent ML Kit et les services Google
+    Play. Le traitement du document est effectué sur l'appareil ; des composants du modèle
+    peuvent être téléchargés par les services Google. G-Notes ne téléverse pas l'image vers un
+    serveur du développeur. L'utilisateur relit et confirme le texte avant de l'insérer dans une
+    note.
+  </p>
 
-        <h2>Comment nous utilisons vos informations</h2>
-        <ul>
-            <li><strong>Fonctionnement de l'application</strong> : Stockage, synchronisation et gestion de vos notes</li>
-            <li><strong>Authentification</strong> : Sécuriser votre compte et vos données</li>
-            <li><strong>Synchronisation multi-appareils</strong> : Accéder à vos notes depuis tous vos appareils</li>
-            <li><strong>Support technique</strong> : Résoudre les problèmes techniques que vous pourriez rencontrer</li>
-        </ul>
+  <h2>6. Autorisations Android</h2>
+  <ul>
+    <li>microphone : uniquement pour enregistrer une note vocale ;</li>
+    <li>notifications et alarmes : pour les rappels, projets et minuteurs demandés ;</li>
+    <li>accès réseau : authentification, diagnostics, composants Google et sauvegarde Drive ;</li>
+    <li>biométrie : vérification locale par Android, sans réception des données biométriques.</li>
+  </ul>
+  <p>
+    G-Notes ne demande pas l'accès à la localisation, aux contacts, au stockage général, aux
+    photos ou à l'identifiant publicitaire. Le sélecteur Android ou le scanner Google fournit
+    seulement le document choisi par l'utilisateur.
+  </p>
 
-        <h2>Stockage et sécurité des données</h2>
-        <p><strong>Architecture de nos données :</strong></p>
-        <ul>
-            <li><strong>Informations utilisateur</strong> : Stockées de manière sécurisée sur Firebase (Google)</li>
-            <li><strong>Notes et catégories</strong> : Stockées sur des serveurs MongoDB sécurisés</li>
-            <li><strong>Cache local</strong> : Données temporaires stockées sur votre appareil pour un accès hors ligne</li>
-        </ul>
-        
-        <p>Nous utilisons le chiffrement pour protéger vos informations en transit et au repos. Seul vous avez accès au contenu de vos notes privées.</p>
+  <h2>7. Destinataires et partage</h2>
+  <p>
+    Les prestataires concernés sont Google Firebase (authentification, Crashlytics et
+    Performance), Google Identity, Google Drive lorsque la sauvegarde est activée, et Google
+    Play services/ML Kit pour le scan et l'OCR. G-Notes n'affiche pas de publicité, ne vend pas
+    les données et ne les loue pas. Un contenu n'est remis à une autre application que lorsque
+    l'utilisateur déclenche lui-même un partage ou un export.
+  </p>
 
-        <h2>Partage des informations</h2>
-        <p>Nous ne vendons, n'échangeons ni ne louons vos informations personnelles à des tiers. Vos données peuvent être divulguées uniquement dans les cas suivants :</p>
-        <ul>
-            <li>Avec votre consentement explicite</li>
-            <li>Pour se conformer aux obligations légales</li>
-            <li>Pour protéger nos droits et la sécurité des utilisateurs</li>
-        </ul>
+  <h2>8. Conservation et sécurité</h2>
+  <ul>
+    <li>les données locales restent jusqu'à leur suppression dans l'app, la suppression du compte ou la désinstallation ;</li>
+    <li>les sauvegardes Drive restent jusqu'à leur suppression dans G-Notes ou la suppression du compte G-Notes ;</li>
+    <li>les données d'authentification et de diagnostic suivent les durées appliquées par Firebase ;</li>
+    <li>les communications avec Google utilisent HTTPS et sont chiffrées en transit ;</li>
+    <li>la base locale et les exports JSON ne bénéficient pas d'un chiffrement applicatif supplémentaire.</li>
+  </ul>
 
-        <h2>Vos droits</h2>
-        <p>Vous avez le droit de :</p>
-        <ul>
-            <li><strong>Accéder</strong> à vos données personnelles</li>
-            <li><strong>Modifier</strong> ou <strong>supprimer</strong> vos informations via l'application</li>
-            <li><strong>Exporter</strong> vos données (contactez-nous pour cette fonctionnalité)</li>
-            <li><strong>Supprimer</strong> votre compte à tout moment depuis les paramètres de l'application</li>
-        </ul>
+  <h2 id="suppression">9. Accès, export et suppression</h2>
+  <p>
+    L'utilisateur peut consulter et modifier ses données dans l'application et créer un export
+    depuis <strong>Paramètres → Sauvegarde locale</strong>.
+  </p>
+  <p>
+    Pour tout supprimer : <strong>Profil → Supprimer mon compte</strong>. Après une double
+    confirmation et une réauthentification, G-Notes supprime les sauvegardes associées dans le
+    dossier privé Google Drive (si Drive a été utilisé), le compte Firebase, les lignes locales,
+    les fichiers audio locaux et les rappels programmés. Si Drive ne peut pas être entièrement
+    nettoyé, l'opération s'arrête et le compte ainsi que les données locales sont conservés afin
+    d'éviter une suppression partielle.
+  </p>
+  <p>
+    Une personne qui n'a plus accès à l'application peut demander la suppression de son compte
+    et de ses données en écrivant à
+    <a href="mailto:contact@gaslandie.com?subject=Suppression%20de%20compte%20G-Notes">contact@gaslandie.com</a>
+    depuis l'adresse liée au compte. Une vérification d'identité pourra être demandée avant
+    d'exécuter la demande.
+  </p>
 
-        <h2>Conservation des données</h2>
-        <ul>
-            <li>Vos données sont conservées tant que votre compte est actif</li>
-            <li>Après suppression de votre compte, vos données sont supprimées dans un délai de 30 jours</li>
-            <li>Les données de cache local sont supprimées lors de la désinstallation de l'application</li>
-        </ul>
+  <h2>10. Enfants</h2>
+  <p>
+    G-Notes n'est pas conçue pour collecter sciemment les données d'enfants n'ayant pas l'âge
+    requis pour consentir à un compte en ligne dans leur pays. Un représentant légal peut nous
+    contacter pour demander la suppression d'un compte concerné.
+  </p>
 
-        <h2>Services tiers</h2>
-        <p>Notre application utilise les services suivants :</p>
-        <ul>
-            <li><strong>Firebase (Google)</strong> : Pour l'authentification, le stockage des profils utilisateur et l'hébergement</li>
-            <li><strong>Google Sign-In</strong> : Pour l'authentification via compte Google (optionnel)</li>
-            <li><strong>MongoDB</strong> : Pour le stockage sécurisé de vos notes et catégories</li>
-        </ul>
-        <p>Consultez les politiques de confidentialité de ces services pour plus d'informations sur leurs pratiques.</p>
+  <h2>11. Contact et mises à jour</h2>
+  <p>
+    Questions et demandes : <a href="mailto:contact@gaslandie.com">contact@gaslandie.com</a>.<br>
+    Site : <a href="https://gaslandie.com">https://gaslandie.com</a>.
+  </p>
+  <p>
+    Cette politique sera mise à jour lorsque les fonctions ou les traitements changent. La date
+    affichée en tête identifie la version en vigueur.
+  </p>
 
-        <h2>Application gratuite</h2>
-        <p>G-Notes est actuellement une application entièrement gratuite, sans publicité ni achats intégrés. Nous ne monétisons pas vos données personnelles.</p>
-
-        <h2>Âge minimum</h2>
-        <p>Notre application est adaptée à tous les âges. Cependant, conformément aux réglementations, nous recommandons une supervision parentale pour les enfants de moins de 13 ans utilisant l'application.</p>
-
-        <h2>Modifications de cette politique</h2>
-        <p>Nous pouvons modifier cette politique de confidentialité pour refléter les changements dans nos pratiques ou pour des raisons opérationnelles, légales ou réglementaires. Les modifications importantes vous seront notifiées via l'application ou par e-mail.</p>
-
-        <div class="contact-info">
-            <h2>Contact</h2>
-            <p>Pour toute question concernant cette politique de confidentialité ou vos données personnelles, contactez-nous :</p>
-            <ul>
-                <li><strong>E-mail :</strong> <a href="mailto:contact@gaslandie.com">contact@gaslandie.com</a></li>
-                <li><strong>Site web :</strong> <a href="https://gaslandie.com" target="_blank">gaslandie.com</a></li>
-                <li><strong>Développeur :</strong> Gassama Mohamed</li>
-            </ul>
-        </div>
-
-        <hr style="margin: 40px 0; border: none; border-top: 1px solid #eee;">
-        <p style="text-align: center; color: #7f8c8d; font-size: 14px;">
-            <em>Cette politique de confidentialité est effective à partir du 8 août 2025 et s'applique à toutes les informations collectées par G-Notes.</em>
-        </p>
-    </div>
 </body>
 </html>
